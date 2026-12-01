@@ -37,6 +37,7 @@ const AvailabilityViewer = ({ times, people, table, eventId, timeFormat, timezon
   const { t, i18n } = useTranslation('event')
 
   const highlight = useStore(useSettingsStore, state => state.highlight)
+  const starFilter = useStore(useSettingsStore, state => state.starFilter) ?? true
   const [filteredPeople, setFilteredPeople] = useState(people.map(p => p.name))
   const [tempFocus, setTempFocus] = useState<string>()
   const [focusCount, setFocusCount] = useState<number>()
@@ -176,13 +177,16 @@ const AvailabilityViewer = ({ times, people, table, eventId, timeFormat, timezon
             ? tempFocusPalette[peopleHere[0].score]
             : palette[paletteIndex]
           const peopleHereString = formatNameScores(peopleHere).join(', ')
+          // hovering a legend segment shows the times with at least (or exactly) that score
+          const isFocused = focusCount === undefined
+            || (starFilter ? hereCount >= focusCount : hereCount === focusCount)
 
           return <div
             key={y}
             className={makeClass(
               styles.time,
               styles.nonEditable,
-              (focusCount === undefined || focusCount === hereCount) // whether to show
+              isFocused // whether to show
                 && (
                   (highlight === 'Preference'
                     && (hereCount === max || (tempFocus && hereCount === MAXSCORE))) // only the highest scoring times
@@ -193,7 +197,7 @@ const AvailabilityViewer = ({ times, people, table, eventId, timeFormat, timezon
                 && styles.highlight,
             )}
             style={{
-              backgroundColor: (focusCount === undefined || focusCount === hereCount)
+              backgroundColor: isFocused
                 ? color.string : 'transparent',
               '--highlight-color': color.highlight,
               ...cell.minute !== 0 && cell.minute !== 30 && { borderTopColor: 'transparent' },
@@ -228,6 +232,7 @@ const AvailabilityViewer = ({ times, people, table, eventId, timeFormat, timezon
     palette,
     tempFocus,
     focusCount,
+    starFilter,
     filteredPeople,
     displayNames,
   ])

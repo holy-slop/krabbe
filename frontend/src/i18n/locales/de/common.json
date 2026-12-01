@@ -48,8 +48,8 @@
       }
     },
     "star_filter": {
-      "label": "Nach Sternen filtern",
-      "title": "Ein Klick auf eine Sternebewertung in deinen Präferenzen zeigt nur die Zeiten mit mindestens so vielen Sternen",
+      "label": "Zeiten mit mindestens dem gewählten Wert zeigen",
+      "title": "Beim Überfahren der Legende in den Gruppenpräferenzen werden alle Zeiten mit mindestens diesem Wert gezeigt, statt nur Zeiten mit genau diesem Wert",
       "options": {
         "Off": "Aus",
         "On": "An"

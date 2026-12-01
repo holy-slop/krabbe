@@ -6,8 +6,6 @@ import Content from '/src/components/Content/Content'
 import { TimeScore } from '/src/config/api'
 import { usePalette } from '/src/hooks/usePalette'
 import { useTranslation } from '/src/i18n/client'
-import { useStore } from '/src/stores'
-import useSettingsStore from '/src/stores/settingsStore'
 import { calculateTable, makeClass, parseSpecificDate } from '/src/utils'
 import { displayScore, getScoreForTime, MAXSCORE } from '/src/utils/star'
 
@@ -53,10 +51,6 @@ const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, starVotin
   const selectedScore = starVoting ? chosenScore : MAXSCORE
   const scoreOf = (time: string) => displayScore(getScoreForTime(time, value), starVoting)
 
-  // Clicking the icon with n stars shows only the times with at least n stars
-  const starFilterEnabled = useStore(useSettingsStore, state => state.starFilter) ?? true
-  const [minScore, setMinScore] = useState<number>()
-  const shownMinScore = starVoting && starFilterEnabled ? minScore : undefined
 
   // Selection control
   const selectAll = useCallback(() => onChange(
@@ -129,12 +123,7 @@ const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, starVotin
     {starVoting && <Content>
       <ScoreSelector
         value={selectedScore}
-        minScore={shownMinScore}
-        onChange={score => {
-          setChosenScore(score)
-          // Clicking the same icon again (or 0 stars) shows all times again
-          setMinScore(score === 0 || score === shownMinScore ? undefined : score)
-        }}
+        onChange={setChosenScore}
       />
     </Content>}
 
@@ -174,7 +163,6 @@ const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, starVotin
                   const isAdd = mode.current === 'add'
                   const currentScore = scoreOf(cell.serialized)
                   const isSelectedScore = currentScore === selectedScore
-                  const isHidden = shownMinScore !== undefined && currentScore < shownMinScore
 
                   return <div
                     key={y}
@@ -184,8 +172,7 @@ const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, starVotin
                       backgroundColor: isSelected && isAdd
                         ? palette[selectedScore].string // selecting+adding -> use selected score
                         : isSelected ? palette[0].string // selecting+removing -> use zero score
-                          : isHidden ? 'transparent' // below the star filter
-                            : palette[currentScore].string, // no select
+                          : palette[currentScore].string, // no select
                       '--hover-color': palette[currentScore].highlight,
                       ...cell.minute !== 0 && cell.minute !== 30 && { borderTopColor: 'transparent' },
                       ...cell.minute === 30 && { borderTopStyle: 'dotted' },

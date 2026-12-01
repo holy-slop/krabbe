@@ -49,8 +49,8 @@
       }
     },
     "star_filter": {
-      "label": "Filter by stars",
-      "title": "Clicking a star rating in your preferences shows only the times with at least that many stars",
+      "label": "Show times with at least the hovered score",
+      "title": "Hovering over the legend in the group preferences shows all times with at least that score, instead of only times with exactly that score",
       "options": {
         "Off": "Off",
         "On": "On"

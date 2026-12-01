@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 import { useTranslation } from '/src/i18n/client'
 import { useStore } from '/src/stores'
 import useSettingsStore from '/src/stores/settingsStore'
@@ -17,6 +19,14 @@ const Legend = ({ min, max, totalPeople, palette, onSegmentFocus }: LegendProps)
   const { t } = useTranslation('event')
   const highlight = useStore(useSettingsStore, state => state.highlight)
   const setHighlight = useSettingsStore(state => state.setHighlight)
+  const starFilter = useStore(useSettingsStore, state => state.starFilter) ?? true
+
+  // The hovered segment, everything at or above it is shown if starFilter is on
+  const [focused, setFocused] = useState<number>()
+  const focusSegment = (segment: number | undefined) => {
+    setFocused(segment)
+    onSegmentFocus(segment)
+  }
 
   // minimum and maximum average scores given to any timeslot
   const minAvgScore = averageAndRound(min, totalPeople)
@@ -27,16 +37,21 @@ const Legend = ({ min, max, totalPeople, palette, onSegmentFocus }: LegendProps)
 
     <div
       className={styles.bar}
-      onMouseOut={() => onSegmentFocus(undefined)}
+      onMouseOut={() => focusSegment(undefined)}
       onClick={() => setHighlight?.(highlight === 'Off' ? 'Preference' : 'Off')}
       title={t('group.legend_tooltip')}
     >
       {[...Array(max + 1 - min).keys()].map(i => i + min).map((i, j) =>
         <div
           key={i}
-          style={{ flex: 1, backgroundColor: palette[j].string, '--highlight-color': palette[j].highlight } as React.CSSProperties}
+          style={{
+            flex: 1,
+            backgroundColor: palette[j].string,
+            '--highlight-color': palette[j].highlight,
+            ...starFilter && focused !== undefined && i < focused && { opacity: .3 },
+          } as React.CSSProperties}
           className={highlight === 'Preference' && i === max && max > 0 ? styles.highlight : undefined}
-          onMouseOver={() => onSegmentFocus(i)}
+          onMouseOver={() => focusSegment(i)}
         />
       )}
     </div>
