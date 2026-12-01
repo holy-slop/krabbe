@@ -48,6 +48,14 @@
         "On": "On"
       }
     },
+    "star_filter": {
+      "label": "Filter by stars",
+      "title": "Clicking a star rating in your preferences shows only the times with at least that many stars",
+      "options": {
+        "Off": "Off",
+        "On": "On"
+      }
+    },
     "language": {
       "label": "Language"
     },

@@ -140,6 +140,18 @@ const Settings = () => {
             onChange={value => store.setHighlight(value === 'On' ? 'Availability' : 'Off')}
           />
 
+          <ToggleField
+            label={t('options.star_filter.label')}
+            name="star_filter"
+            description={t('options.star_filter.title')}
+            options={{
+              'Off': t('options.star_filter.options.Off'),
+              'On': t('options.star_filter.options.On'),
+            }}
+            value={store.starFilter === false ? 'Off' : 'On'}
+            onChange={value => store.setStarFilter(value === 'On')}
+          />
+
           <SelectField
             label={t('options.language.label')}
             name="language"

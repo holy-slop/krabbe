@@ -15,12 +15,15 @@ interface SettingsStore {
   theme: Theme
   highlight: HighlightMode
   colormap: 'crabfit' | MapKey
+  /** Clicking the icon with n stars shows only the times with at least n stars */
+  starFilter: boolean
 
   setWeekStart: (weekStart: 0 | 1) => void
   setTimeFormat: (timeFormat: TimeFormat) => void
   setTheme: (theme: Theme) => void
   setHighlight: (highlight: HighlightMode) => void
   setColormap: (colormap: 'crabfit' | MapKey) => void
+  setStarFilter: (starFilter: boolean) => void
 }
 
 const useSettingsStore = create<SettingsStore>()(persist(
@@ -30,12 +33,14 @@ const useSettingsStore = create<SettingsStore>()(persist(
     theme: 'System',
     highlight: 'Preference',
     colormap: 'crabfit',
+    starFilter: true,
 
     setWeekStart: weekStart => set({ weekStart }),
     setTimeFormat: timeFormat => set({ timeFormat }),
     setTheme: theme => set({ theme }),
     setHighlight: highlight => set({ highlight }),
     setColormap: colormap => set({ colormap }),
+    setStarFilter: starFilter => set({ starFilter }),
   }),
   {
     name: 'crabfit-settings',
