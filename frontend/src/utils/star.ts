@@ -181,7 +181,7 @@ export const normalizePeopleScores = (people: PersonResponse[], starVoting: bool
   }))
 }
 
-export const averageAndRound =(score: number, numPeople: number): number => {
+export const averageAndRound = (score: number, numPeople: number): number => {
   return Math.round(calcAverageScore(score, numPeople) * 100) / 100
 }
 
