@@ -100,6 +100,7 @@ pub async fn create_event<A: Adaptor>(
             times: input.times,
             timezone: input.timezone,
             owner,
+            star_voting: input.star_voting.unwrap_or(true),
         })
         .await
         .map_err(ApiError::AdaptorError)?;
@@ -157,6 +158,9 @@ pub async fn update_event<A: Adaptor>(
     }
     if let Some(timezone) = input.timezone {
         event.timezone = timezone;
+    }
+    if let Some(star_voting) = input.star_voting {
+        event.star_voting = star_voting;
     }
 
     let event = adaptor

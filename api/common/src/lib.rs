@@ -84,6 +84,9 @@ pub struct Event {
     pub timezone: String,
     /// Username of the registered user that created the event
     pub owner: Option<String>,
+    /// Whether people can score times from 0 to 5 stars. If disabled,
+    /// any score above 0 is treated as 5 stars (available or not)
+    pub star_voting: bool,
 }
 
 #[derive(Clone)]

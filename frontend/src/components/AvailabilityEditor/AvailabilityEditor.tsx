@@ -7,7 +7,7 @@ import { TimeScore } from '/src/config/api'
 import { usePalette } from '/src/hooks/usePalette'
 import { useTranslation } from '/src/i18n/client'
 import { calculateTable, makeClass, parseSpecificDate } from '/src/utils'
-import { getScoreForTime, MAXSCORE } from '/src/utils/star'
+import { displayScore, getScoreForTime, MAXSCORE } from '/src/utils/star'
 
 import styles from './AvailabilityEditor.module.scss'
 import CalendarConflicts from './components/CalendarConflicts/CalendarConflicts'
@@ -22,12 +22,14 @@ interface AvailabilityEditorProps {
   times: string[]
   timezone: string
   eventTimezone?: string
+  /** Without star voting, times are either available (max score) or not */
+  starVoting?: boolean
   value: TimeScore[]
   onChange: (value: TimeScore[]) => void
   table?: ReturnType<typeof calculateTable>
 }
 
-const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, value = [], onChange, table }: AvailabilityEditorProps) => {
+const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, starVoting = true, value = [], onChange, table }: AvailabilityEditorProps) => {
   const { t, i18n } = useTranslation('event')
 
   // Ref and state required to rerender but also access static version in callbacks
@@ -44,7 +46,11 @@ const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, value = [
   // Create the colour palette
   const palette = usePalette(MAXSCORE + 1)
 
-  const [selectedScore, setSelectedScore] = useState<number>(MAXSCORE)
+  const [chosenScore, setChosenScore] = useState<number>(MAXSCORE)
+  // Without star voting, only the max score can be given
+  const selectedScore = starVoting ? chosenScore : MAXSCORE
+  const scoreOf = (time: string) => displayScore(getScoreForTime(time, value), starVoting)
+
 
   // Selection control
   const selectAll = useCallback(() => onChange(
@@ -57,9 +63,9 @@ const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, value = [
   const selectInvert = useCallback(() => onChange(
     times.map(t => ({
       time: t,
-      score: MAXSCORE - getScoreForTime(t, value), // invert all scores
+      score: MAXSCORE - displayScore(getScoreForTime(t, value), starVoting), // invert all scores
     }))
-  ), [onChange, times, value])
+  ), [onChange, times, value, starVoting])
 
   // Selection keyboard shortcuts
   useEffect(() => {
@@ -79,7 +85,7 @@ const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, value = [
   return <>
     <Content isCentered>
       <div>{t('you.info')}</div>
-      <div><Trans i18nKey="you.scoring_info" t={t} i18n={i18n}>_<a href="https://starvoting.org/star" target="_blank" rel="noreferrer noopener">_</a>_</Trans></div>
+      {starVoting && <div><Trans i18nKey="you.scoring_info" t={t} i18n={i18n}>_<a href="https://starvoting.org/star" target="_blank" rel="noreferrer noopener">_</a>_</Trans></div>}
       <div className={styles.selectionControls}>
         <Button isSmall onClick={selectAll} title="Ctrl + A (⌘ A)">{t('you.select_all')}</Button>
         <Button isSmall onClick={selectNone} title="Ctrl + Shift + A (⌘ ⇧ A)">{t('you.select_none')}</Button>
@@ -114,12 +120,12 @@ const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, value = [
         />
       </div>
     </Content>
-    <Content>
+    {starVoting && <Content>
       <ScoreSelector
         value={selectedScore}
-        onChange={setSelectedScore}
+        onChange={setChosenScore}
       />
-    </Content>
+    </Content>}
 
     <div className={viewerStyles.wrapper}>
       <div>
@@ -155,7 +161,7 @@ const AvailabilityEditor = ({ eventId, times, timezone, eventTimezone, value = [
 
                   const isSelected = selecting.includes(cell.serialized)
                   const isAdd = mode.current === 'add'
-                  const currentScore = getScoreForTime(cell.serialized, value)
+                  const currentScore = scoreOf(cell.serialized)
                   const isSelectedScore = currentScore === selectedScore
 
                   return <div

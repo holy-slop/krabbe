@@ -117,6 +117,7 @@ impl Adaptor for SqlAdaptor {
             times: Set(serde_json::to_value(event.times).unwrap_or(json!([]))),
             timezone: Set(event.timezone),
             owner: Set(event.owner),
+            star_voting: Set(event.star_voting),
         }
         .insert(&self.db)
         .await?
@@ -181,6 +182,7 @@ impl Adaptor for SqlAdaptor {
                 times: Set(serde_json::to_value(event.times).unwrap_or(json!([]))),
                 timezone: Set(event.timezone),
                 owner: Set(event.owner),
+            star_voting: Set(event.star_voting),
             }
             .update(&self.db)
             .await?
@@ -312,6 +314,7 @@ impl From<event::Model> for Event {
             times: serde_json::from_value(value.times).unwrap_or(vec![]),
             timezone: value.timezone,
             owner: value.owner,
+            star_voting: value.star_voting,
         }
     }
 }

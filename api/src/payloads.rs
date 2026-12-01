@@ -12,6 +12,8 @@ pub struct EventInput {
     pub name: Option<String>,
     pub times: Vec<String>,
     pub timezone: String,
+    /// Whether to use star voting, defaults to true
+    pub star_voting: Option<bool>,
 }
 
 #[derive(Deserialize, ToSchema)]
@@ -19,6 +21,7 @@ pub struct EventUpdateInput {
     pub name: Option<String>,
     pub times: Option<Vec<String>>,
     pub timezone: Option<String>,
+    pub star_voting: Option<bool>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -30,6 +33,9 @@ pub struct EventResponse {
     pub created_at: i64,
     /// Username of the registered user that created the event
     pub owner: Option<String>,
+    /// Whether people can score times from 0 to 5 stars,
+    /// otherwise every score above 0 should be treated as 5 stars
+    pub star_voting: bool,
 }
 
 impl From<Event> for EventResponse {
@@ -41,6 +47,7 @@ impl From<Event> for EventResponse {
             timezone: value.timezone,
             created_at: value.created_at.timestamp(),
             owner: value.owner,
+            star_voting: value.star_voting,
         }
     }
 }

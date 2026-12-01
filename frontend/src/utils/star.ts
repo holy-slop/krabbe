@@ -168,7 +168,20 @@ export const calcAverageScore = (totalScore: number, numPeople: number): number 
   return numPeople ? (totalScore / numPeople) : 0
 }
 
-export const averageAndRound = (score: number, numPeople: number): number => {
+// Without star voting, any score above 0 counts as the max score
+export const displayScore = (score: number, starVoting: boolean): number => {
+  return (starVoting || score <= 0) ? score : MAXSCORE
+}
+
+export const normalizePeopleScores = (people: PersonResponse[], starVoting: boolean): PersonResponse[] => {
+  if (starVoting) return people
+  return people.map(p => ({
+    ...p,
+    availability: p.availability.map(a => ({ ...a, score: displayScore(a.score, starVoting) })),
+  }))
+}
+
+export const averageAndRound =(score: number, numPeople: number): number => {
   return Math.round(calcAverageScore(score, numPeople) * 100) / 100
 }
 

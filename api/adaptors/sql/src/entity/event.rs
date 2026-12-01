@@ -13,6 +13,7 @@ pub struct Model {
     pub times: Json,
     pub timezone: String,
     pub owner: Option<String>,
+    pub star_voting: bool,
 }
 
 #[derive(Copy, Clone, Debug, EnumIter, DeriveRelation)]

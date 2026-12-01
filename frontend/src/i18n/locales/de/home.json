@@ -30,6 +30,14 @@
       "label": "Und die Zeitzone",
       "defaultOption": "Wählen..."
     },
+    "star_voting": {
+      "label": "Sternebewertung",
+      "sublabel": "Lass Leute Zeiten mit 0 bis 5 Sternen bewerten, oder nur als verfügbar markieren",
+      "options": {
+        "On": "Sterne",
+        "Off": "Verfügbar oder nicht"
+      }
+    },
     "button": "Erstellen",
     "errors": {
       "no_dates": "Bitte gib die Tage an.",

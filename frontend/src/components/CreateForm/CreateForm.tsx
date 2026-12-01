@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { SubmitHandler, useForm } from 'react-hook-form'
+import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { useRouter } from 'next/navigation'
 import { Temporal } from '@js-temporal/polyfill'
 
@@ -11,6 +11,7 @@ import { default as ErrorAlert } from '/src/components/Error/Error'
 import SelectField from '/src/components/SelectField/SelectField'
 import TextField from '/src/components/TextField/TextField'
 import TimeRangeField from '/src/components/TimeRangeField/TimeRangeField'
+import ToggleField from '/src/components/ToggleField/ToggleField'
 import { createEvent, EventResponse, updateEvent } from '/src/config/api'
 import { useTranslation } from '/src/i18n/client'
 import timezones from '/src/res/timezones.json'
@@ -30,6 +31,7 @@ interface Fields {
     end: number
   }
   timezone: string
+  starVoting: boolean
 }
 
 const defaultValues: Fields = {
@@ -37,6 +39,7 @@ const defaultValues: Fields = {
   dates: [],
   time: { start: 9, end: 17 },
   timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  starVoting: true,
 }
 
 interface CreateFormProps {
@@ -64,6 +67,7 @@ const CreateForm = ({ noRedirect, frontendUrl, event, onSaved }: CreateFormProps
       name: event.name,
       ...timesToRange(event.times, event.timezone),
       timezone: event.timezone,
+      starVoting: event.star_voting,
     } : defaultValues,
   })
 
@@ -75,7 +79,7 @@ const CreateForm = ({ noRedirect, frontendUrl, event, onSaved }: CreateFormProps
     setIsLoading(true)
     setError(undefined)
 
-    const { name, dates, time, timezone } = values
+    const { name, dates, time, timezone, starVoting } = values
 
     try {
       if (dates.length === 0) {
@@ -115,7 +119,7 @@ const CreateForm = ({ noRedirect, frontendUrl, event, onSaved }: CreateFormProps
 
       if (event) {
         if (!session) throw new Error('Not logged in')
-        const updatedEvent = await updateEvent(event.id, { name, times, timezone }, session.token)
+        const updatedEvent = await updateEvent(event.id, { name, times, timezone, star_voting: starVoting }, session.token)
         addRecent({
           id: updatedEvent.id,
           name: updatedEvent.name,
@@ -124,11 +128,11 @@ const CreateForm = ({ noRedirect, frontendUrl, event, onSaved }: CreateFormProps
         return onSaved?.(updatedEvent)
       }
 
-      const newEvent = await createEvent({ name, times, timezone }, session?.token).catch(e => {
+      const newEvent = await createEvent({ name, times, timezone, star_voting: starVoting }, session?.token).catch(e => {
         // The session expired, so create the event without an owner
         if (session && e && typeof e === 'object' && 'status' in e && e.status === 401) {
           clearSession()
-          return createEvent({ name, times, timezone })
+          return createEvent({ name, times, timezone, star_voting: starVoting })
         }
         throw e
       }).catch(e => {
@@ -188,6 +192,22 @@ const CreateForm = ({ noRedirect, frontendUrl, event, onSaved }: CreateFormProps
       required
       {...register('timezone')}
       defaultOption={t('form.timezone.defaultOption')}
+    />
+
+    <Controller
+      control={control}
+      name="starVoting"
+      render={({ field }) => <ToggleField
+        label={t('form.star_voting.label')}
+        description={t('form.star_voting.sublabel')}
+        name={event ? 'star_voting_edit' : 'star_voting'}
+        options={{
+          'On': t('form.star_voting.options.On'),
+          'Off': t('form.star_voting.options.Off'),
+        }}
+        value={field.value ? 'On' : 'Off'}
+        onChange={value => field.onChange(value === 'On')}
+      />}
     />
 
     <ErrorAlert onClose={() => setError(undefined)}>{error}</ErrorAlert>

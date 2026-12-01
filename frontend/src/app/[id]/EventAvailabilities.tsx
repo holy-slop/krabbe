@@ -17,7 +17,7 @@ import { useStore } from '/src/stores'
 import useRecentsStore from '/src/stores/recentsStore'
 import useSettingsStore from '/src/stores/settingsStore'
 import { calculateTable, expandTimes, makeClass } from '/src/utils'
-import { dropZeroScores } from '/src/utils/star'
+import { dropZeroScores, normalizePeopleScores } from '/src/utils/star'
 import { hasDstMismatch, isLocalWeekdayFormat } from '/src/utils/weeklyFormat'
 
 import styles from './page.module.scss'
@@ -32,6 +32,9 @@ const EventAvailabilities = ({ event }: EventAvailabilitiesProps) => {
   const timeFormat = useStore(useSettingsStore, state => state.timeFormat) ?? '12h'
 
   const [people, setPeople] = useState<PersonResponse[]>([])
+  const starVoting = event?.star_voting ?? true
+  // Without star voting, every score is shown as the max score
+  const displayedPeople = useMemo(() => normalizePeopleScores(people, starVoting), [people, starVoting])
   const expandedTimes = useMemo(() => expandTimes(event?.times ?? []), [event?.times])
 
   const [user, setUser] = useState<PersonResponse>()
@@ -171,7 +174,7 @@ const EventAvailabilities = ({ event }: EventAvailabilitiesProps) => {
 
     {tab === 'group' ? <AvailabilityViewer
       times={expandedTimes}
-      people={people}
+      people={displayedPeople}
       table={table}
       eventId={event?.id}
       timeFormat={timeFormat}
@@ -184,6 +187,7 @@ const EventAvailabilities = ({ event }: EventAvailabilitiesProps) => {
       times={expandedTimes}
       timezone={timezone}
       eventTimezone={event?.timezone}
+      starVoting={starVoting}
       value={user.availability}
       onChange={availability => {
         if (!event) return

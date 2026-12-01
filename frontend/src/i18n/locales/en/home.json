@@ -30,6 +30,14 @@
       "label": "And the timezone",
       "defaultOption": "Select..."
     },
+    "star_voting": {
+      "label": "Star voting",
+      "sublabel": "Let people rate times from 0 to 5 stars, or only mark them as available",
+      "options": {
+        "On": "Stars",
+        "Off": "Available or not"
+      }
+    },
     "button": "Create",
     "errors": {
       "no_dates": "There aren't any dates selected",

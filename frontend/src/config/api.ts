@@ -16,6 +16,7 @@ export const EventInput = z.object({
   name: z.string().optional(),
   times: z.string().array(),
   timezone: z.string(),
+  star_voting: z.boolean().optional(),
 })
 export type EventInput = z.infer<typeof EventInput>
 
@@ -30,6 +31,8 @@ export const EventResponse = z.object({
   created_at: z.number(),
   // Username of the registered user that created the event
   owner: z.string().nullish(),
+  // If false, every score above 0 is treated as the max score
+  star_voting: z.boolean().default(true),
 })
 export type EventResponse = z.infer<typeof EventResponse>
 
