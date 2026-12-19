@@ -12,7 +12,7 @@
 
 services:
   frontend:
-    image: ghcr.io/hpi25/krabbe-frontend:${IMAGE_TAG:-latest}
+    image: ghcr.io/holy-slop/krabbe-frontend:${IMAGE_TAG:-latest}
     build:
       context: frontend
       dockerfile: Containerfile
@@ -32,7 +32,7 @@ services:
       - api
 
   api:
-    image: ghcr.io/hpi25/krabbe-api:${IMAGE_TAG:-latest}
+    image: ghcr.io/holy-slop/krabbe-api:${IMAGE_TAG:-latest}
     build:
       context: api
       dockerfile: Containerfile

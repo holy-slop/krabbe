@@ -2,7 +2,7 @@
 
 ## Creating Issues
 
-If you find any bugs or have a feature request, please [create an issue](https://github.com/hpi25/krabbe/issues/new/choose).
+If you find any bugs or have a feature request, please [create an issue](https://github.com/holy-slop/krabbe/issues/new/choose).
 
 ## Local Development
 
@@ -75,7 +75,7 @@ After rebuilding, click **Reload** on the extension (in `about:debugging` or `ch
 
 The website and the extension talk through a small `postMessage` protocol defined in `browser-extension/src/protocol.ts` and mirrored in `frontend/src/components/AvailabilityEditor/useExtensionBridge.ts`. Change both together.
 
-Checks that CI also runs (from `browser-extension/`):
+Checks to run before you push (from `browser-extension/`):
 
 ```sh
 yarn install --immutable

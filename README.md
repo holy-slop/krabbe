@@ -1,8 +1,5 @@
 # KRABBE SPORTLICH <img width="100" align="right" src="frontend/src/res/logo.svg" alt="avatar">
 
-[![Frontend Checks](https://github.com/hpi25/krabbe/actions/workflows/check_frontend.yml/badge.svg)](https://github.com/hpi25/krabbe/actions/workflows/check_frontend.yml)
-[![API Checks](https://github.com/hpi25/krabbe/actions/workflows/check_api.yml/badge.svg)](https://github.com/hpi25/krabbe/actions/workflows/check_api.yml)
-
 Align your schedules to find the perfect time that works for everyone.
 Open-source and licensed under the [GNU GPLv3](./LICENSE).
 
@@ -18,7 +15,7 @@ This repository (krabbe, running at [krabbe.hpi.church](https://krabbe.hpi.churc
 
 ### ⭐️ Bugs or feature requests
 
-If you find any bugs or have a feature request, please [create an issue](https://github.com/hpi25/krabbe/issues/new/choose).
+If you find any bugs or have a feature request, please [create an issue](https://github.com/holy-slop/krabbe/issues/new/choose).
 
 
 ### Self-hosting

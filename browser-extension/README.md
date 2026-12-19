@@ -17,7 +17,7 @@ Event titles, descriptions, locations, attendees, your CalDAV server address and
 
 ## Install
 
-There's no store listing yet. Every change on `main` is built and published to the [browser extension release](https://github.com/hpi25/krabbe/releases/tag/browser-extension):
+There's no store listing yet. Download the latest build from the [browser extension release](https://github.com/holy-slop/krabbe/releases/tag/browser-extension):
 
 - **Firefox:** download `krabbe.xpi` and drag and drop it into `about:addons`. The build is unsigned, so this only works in Firefox Developer Edition, Nightly or ESR, after setting `xpinstall.signatures.required` to `false` in `about:config`. In regular Firefox, open `about:debugging` → **This Firefox** → **Load Temporary Add-on...** and select `krabbe.xpi` instead. Firefox removes temporary add-ons when it restarts.
 - **Chrome / Chromium / Edge:** download `krabbe-chrome.zip` and unzip it into a folder you'll keep. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and select that folder. Don't delete the folder afterwards, because the extension is loaded from it.

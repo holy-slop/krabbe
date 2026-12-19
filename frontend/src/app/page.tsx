@@ -41,7 +41,7 @@ const Page = async () => {
 
         <DownloadButtons />
 
-        <P><Trans i18nKey="about.content.p4" t={t} i18n={i18n}>_<a href="https://github.com/hpi25/krabbe" target="_blank" rel="noreferrer noopener">_</a>_</Trans></P>
+        <P><Trans i18nKey="about.content.p4" t={t} i18n={i18n}>_<a href="https://github.com/holy-slop/krabbe" target="_blank" rel="noreferrer noopener">_</a>_</Trans></P>
         <P>{t('about.content.p6')}</P>
       </Content>
     </Section>

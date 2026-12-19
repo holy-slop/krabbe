@@ -20,7 +20,7 @@ If you do use the provided Containerfile, don't forget to change `--features sql
 
 ### Containers
 
-Both the frontend and API have a Containerfile, and [compose.yaml](./compose.yaml) runs them together with a PostgreSQL database using `docker compose` or `podman compose`. Images are published to `ghcr.io/hpi25/krabbe-api` and `ghcr.io/hpi25/krabbe-frontend` on every commit to `main`, tagged with the short commit hash and `latest`.
+Both the frontend and API have a Containerfile, and [compose.yaml](./compose.yaml) runs them together with a PostgreSQL database using `docker compose` or `podman compose`. Images are published to `ghcr.io/holy-slop/krabbe-api` and `ghcr.io/holy-slop/krabbe-frontend` on every commit to `main`, tagged with the short commit hash and `latest`.
 
 The compose setup serves the API under `/api` on the same domain as the frontend (e.g. `https://krabbe.domain/api`). Your reverse proxy should route `/api/*` to the `api` service without stripping the prefix, and everything else to the `frontend` service.
 
